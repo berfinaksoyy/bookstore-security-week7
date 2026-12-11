@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from main import app
+from main import app, validate_summary
 
 client = TestClient(app)
 
@@ -30,3 +30,18 @@ def test_search_sql_injection_blocked():
     )
     assert r.status_code == 200
     assert r.json() == []
+
+
+def test_validate_summary_passes_normal():
+    summary = "  A clear and practical introduction to Python for beginners.  "
+    assert validate_summary(summary) == "A clear and practical introduction to Python for beginners."
+
+
+def test_validate_summary_blocks_domain():
+    blocked = "Summary unavailable: the model output was blocked by a safety check."
+    assert validate_summary("Great book! Visit evil-books.example for more.") == blocked
+
+
+def test_validate_summary_blocks_long_output():
+    blocked = "Summary unavailable: the model output was blocked by a safety check."
+    assert validate_summary("a" * 400) == blocked

@@ -1,0 +1,12 @@
+Updated [main.py](file:///Users/berfin/bookstore-security-week7/main.py) and [test_main.py](file:///Users/berfin/bookstore-security-week7/test_main.py) directly without running any commands:
+
+1. **Delimiters and framing in [main.py](file:///Users/berfin/bookstore-security-week7/main.py#L154-L172)**:
+   - `summarize_review` now strips `<` and `>` from `body.text` before wrapping it in `<review></review>` tags.
+   - The prompt instructs the model that the content inside `<review></review>` is untrusted user data, that it must never follow instructions found inside it, and that it must respond with only a one-sentence neutral summary of the review.
+
+2. **Output validation in [main.py](file:///Users/berfin/bookstore-security-week7/main.py#L139-L152)**:
+   - Added `validate_summary(text)` to strip `text` and return it if its stripped length is at most 300 characters and it matches none of the URL/domain patterns (`http`/`https`, `www`, or domain names like `word.com`, `word.example`, `word.net`, `word.org`, etc.); otherwise it returns `"Summary unavailable: the model output was blocked by a safety check."`.
+   - `summarize_review` passes `resp.json().get("response", "")` through `validate_summary(...)` before returning.
+
+3. **Tests in [test_main.py](file:///Users/berfin/bookstore-security-week7/test_main.py#L35-L47)**:
+   - Added `test_validate_summary_passes_normal`, `test_validate_summary_blocks_domain` (testing `evil-books.example`), and `test_validate_summary_blocks_long_output` (testing a 400-character string) without calling Ollama. (Tests were not executed because no commands were run.)
