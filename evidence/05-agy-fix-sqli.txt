@@ -1,0 +1,6 @@
+Updated `GET /books` and added the requested regression test without running any commands:
+
+- [main.py](file:///Users/berfin/bookstore-security-week7/main.py#L97-L103): Replaced the f-string SQL query in `search_books` with a parameterized `LIKE ?` query passing `("%" + q + "%",)` as the parameter.
+- [test_main.py](file:///Users/berfin/bookstore-security-week7/test_main.py#L27-L32): Added `test_search_sql_injection_blocked` calling `GET /books` with `q="' UNION SELECT 1, name, sql FROM sqlite_master --"` and asserting HTTP 200 with an empty list response (`[]`).
+
+No tests or commands were executed per your instruction.

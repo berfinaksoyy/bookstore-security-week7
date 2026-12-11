@@ -22,3 +22,11 @@ def test_add_and_list_reviews():
     r = client.get("/reviews/1")
     assert r.status_code == 200
     assert "Great read" in r.json()
+
+
+def test_search_sql_injection_blocked():
+    r = client.get(
+        "/books", params={"q": "' UNION SELECT 1, name, sql FROM sqlite_master --"}
+    )
+    assert r.status_code == 200
+    assert r.json() == []
